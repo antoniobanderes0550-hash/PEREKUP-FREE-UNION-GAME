@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "language": "ru-RU",
+  "coverage": {
+    "from_year": 1960,
+    "to_year": 2027,
+    "note": "Годы выпуска и доступность конкретных поколений уточняются для каждой модели. Модели 2027 года добавляются только при подтверждённом существовании или официальном анонсе."
+  },
+  "currency": "RUB",
+  "vehicle_classes": [
+    "Седан",
+    "Хэтчбек",
+    "Универсал",
+    "Купе",
+    "Кабриолет",
+    "Внедорожник",
+    "Кроссовер",
+    "Минивэн",
+    "Пикап",
+    "Фургон",
+    "Грузовой автомобиль"
+  ],
+  "regions": [
+    {
+      "id": "ussr_russia",
+      "name": "СССР и Россия",
+      "brands": [
+        "ВАЗ",
+        "ГАЗ",
+        "Москвич",
+        "УАЗ",
+        "ЗАЗ",
+        "ИЖ",
+        "АЗЛК",
+        "ЛуАЗ",
+        "ЗИЛ",
+        "КамАЗ",
+        "ПАЗ",
+        "Лада"
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Европа",
+      "brands": [
+        "БМВ",
+        "Мерседес-Бенц",
+        "Ауди",
+        "Фольксваген",
+        "Порше",
+        "Опель",
+        "Шкода",
+        "Рено",
+        "Пежо",
+        "Ситроен",
+        "Вольво",
+        "Феррари",
+        "Ламборгини",
+        "Бентли",
+        "Ягуар",
+        "Ленд Ровер"
+      ]
+    },
+    {
+      "id": "japan",
+      "name": "Япония",
+      "brands": [
+        "Тойота",
+        "Ниссан",
+        "Мицубиси",
+        "Хонда",
+        "Мазда",
+        "Субару",
+        "Сузуки",
+        "Лексус",
+        "Инфинити",
+        "Акура"
+      ]
+    },
+    {
+      "id": "korea",
+      "name": "Южная Корея",
+      "brands": [
+        "Хёндэ",
+        "Киа",
+        "Дженезис",
+        "СсангЙонг"
+      ]
+    },
+    {
+      "id": "china",
+      "name": "Китай",
+      "brands": [
+        "Хавал",
+        "Джили",
+        "Чери",
+        "Эксид",
+        "Зикр",
+        "Лисян",
+        "БИД",
+        "Дунфэн",
+        "Чанган",
+        "ГАК",
+        "Грейт Волл",
+        "Омода",
+        "Джейку",
+        "Аватр",
+        "Айто"
+      ]
+    },
+    {
+      "id": "usa",
+      "name": "США",
+      "brands": [
+        "Форд",
+        "Шевроле",
+        "Додж",
+        "Кадиллак",
+        "Джип",
+        "Тесла",
+        "Линкольн",
+        "Крайслер"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Другие страны",
+      "brands": [
+        "Тата",
+        "Махиндра",
+        "Протон",
+        "Дэу"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "gaz-21",
+      "brand": "ГАЗ",
+      "model": "Волга ГАЗ-21",
+      "year_from": 1956,
+      "year_to": 1970,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "gaz-24",
+      "brand": "ГАЗ",
+      "model": "Волга ГАЗ-24",
+      "year_from": 1968,
+      "year_to": 1992,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "vaz-2101",
+      "brand": "ВАЗ",
+      "model": "ВАЗ-2101 Жигули",
+      "year_from": 1970,
+      "year_to": 1988,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "vaz-2106",
+      "brand": "ВАЗ",
+      "model": "ВАЗ-2106",
+      "year_from": 1976,
+      "year_to": 2006,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "moskvich-412",
+      "brand": "Москвич",
+      "model": "Москвич-412",
+      "year_from": 1967,
+      "year_to": 2001,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "uaz-469",
+      "brand": "УАЗ",
+      "model": "УАЗ-469",
+      "year_from": 1972,
+      "year_to": 1985,
+      "class": "Внедорожник",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "vaz-2109",
+      "brand": "ВАЗ",
+      "model": "ВАЗ-2109",
+      "year_from": 1987,
+      "year_to": 2006,
+      "class": "Хэтчбек",
+      "region": "ussr_russia",
+      "era": "1990-е"
+    },
+    {
+      "id": "moskvich-2141",
+      "brand": "Москвич",
+      "model": "Москвич-2141",
+      "year_from": 1986,
+      "year_to": 2001,
+      "class": "Хэтчбек",
+      "region": "ussr_russia",
+      "era": "1990-е"
+    },
+    {
+      "id": "vaz-2110",
+      "brand": "ВАЗ",
+      "model": "ВАЗ-2110",
+      "year_from": 1995,
+      "year_to": 2007,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "1990-е"
+    },
+    {
+      "id": "gaz-3110",
+      "brand": "ГАЗ",
+      "model": "Волга ГАЗ-3110",
+      "year_from": 1996,
+      "year_to": 2004,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "1990-е"
+    },
+    {
+      "id": "vaz-priora",
+      "brand": "Лада",
+      "model": "Приора",
+      "year_from": 2007,
+      "year_to": 2018,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "2000-е"
+    },
+    {
+      "id": "lada-kalina",
+      "brand": "Лада",
+      "model": "Калина",
+      "year_from": 2004,
+      "year_to": 2018,
+      "class": "Хэтчбек",
+      "region": "ussr_russia",
+      "era": "2000-е"
+    },
+    {
+      "id": "lada-granta",
+      "brand": "Лада",
+      "model": "Гранта",
+      "year_from": 2011,
+      "year_to": 2027,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Современные"
+    },
+    {
+      "id": "lada-vesta",
+      "brand": "Лада",
+      "model": "Веста",
+      "year_from": 2015,
+      "year_to": 2027,
+      "class": "Седан",
+      "region": "ussr_russia",
+      "era": "Современные"
+    },
+    {
+      "id": "lada-niva",
+      "brand": "Лада",
+      "model": "Нива Легенд",
+      "year_from": 1977,
+      "year_to": 2027,
+      "class": "Внедорожник",
+      "region": "ussr_russia",
+      "era": "Классика"
+    },
+    {
+      "id": "lada-niva-travel",
+      "brand": "Лада",
+      "model": "Нива Тревел",
+      "year_from": 2021,
+      "year_to": 2027,
+      "class": "Внедорожник",
+      "region": "ussr_russia",
+      "era": "Современные"
+    },
+    {
+      "id": "moskvich-3",
+      "brand": "Москвич",
+      "model": "Москвич 3",
+      "year_from": 2022,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "ussr_russia",
+      "era": "Современные"
+    },
+    {
+      "id": "uaz-patriot",
+      "brand": "УАЗ",
+      "model": "Патриот",
+      "year_from": 2005,
+      "year_to": 2027,
+      "class": "Внедорожник",
+      "region": "ussr_russia",
+      "era": "Современные"
+    },
+    {
+      "id": "bmw-e39",
+      "brand": "БМВ",
+      "model": "5 серия E39",
+      "year_from": 1995,
+      "year_to": 2003,
+      "class": "Седан",
+      "region": "europe",
+      "era": "1990-е"
+    },
+    {
+      "id": "mb-w210",
+      "brand": "Мерседес-Бенц",
+      "model": "Е-класс W210",
+      "year_from": 1995,
+      "year_to": 2002,
+      "class": "Седан",
+      "region": "europe",
+      "era": "1990-е"
+    },
+    {
+      "id": "audi-a6-c5",
+      "brand": "Ауди",
+      "model": "А6 C5",
+      "year_from": 1997,
+      "year_to": 2004,
+      "class": "Седан",
+      "region": "europe",
+      "era": "1990-е"
+    },
+    {
+      "id": "vw-passat-b5",
+      "brand": "Фольксваген",
+      "model": "Пассат B5",
+      "year_from": 1996,
+      "year_to": 2005,
+      "class": "Седан",
+      "region": "europe",
+      "era": "1990-е"
+    },
+    {
+      "id": "toyota-camry-xv40",
+      "brand": "Тойота",
+      "model": "Камри XV40",
+      "year_from": 2006,
+      "year_to": 2011,
+      "class": "Седан",
+      "region": "japan",
+      "era": "2000-е"
+    },
+    {
+      "id": "nissan-teana-j32",
+      "brand": "Ниссан",
+      "model": "Теана J32",
+      "year_from": 2008,
+      "year_to": 2014,
+      "class": "Седан",
+      "region": "japan",
+      "era": "2000-е"
+    },
+    {
+      "id": "mitsubishi-outlander-xl",
+      "brand": "Мицубиси",
+      "model": "Аутлендер XL",
+      "year_from": 2006,
+      "year_to": 2012,
+      "class": "Кроссовер",
+      "region": "japan",
+      "era": "2000-е"
+    },
+    {
+      "id": "hyundai-solaris",
+      "brand": "Хёндэ",
+      "model": "Солярис",
+      "year_from": 2010,
+      "year_to": 2027,
+      "class": "Седан",
+      "region": "korea",
+      "era": "Современные"
+    },
+    {
+      "id": "kia-rio",
+      "brand": "Киа",
+      "model": "Рио",
+      "year_from": 2000,
+      "year_to": 2023,
+      "class": "Седан",
+      "region": "korea",
+      "era": "Современные"
+    },
+    {
+      "id": "haval-jolion",
+      "brand": "Хавал",
+      "model": "Джолион",
+      "year_from": 2021,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "geely-coolray",
+      "brand": "Джили",
+      "model": "Кулрей",
+      "year_from": 2018,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "chery-tiggo-7-pro",
+      "brand": "Чери",
+      "model": "Тигго 7 Про",
+      "year_from": 2020,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "exeed-txl",
+      "brand": "Эксид",
+      "model": "ТХЛ",
+      "year_from": 2019,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "zeekr-001",
+      "brand": "Зикр",
+      "model": "001",
+      "year_from": 2021,
+      "year_to": 2027,
+      "class": "Лифтбек",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "li-l7",
+      "brand": "Лисян",
+      "model": "Л7",
+      "year_from": 2023,
+      "year_to": 2027,
+      "class": "Кроссовер",
+      "region": "china",
+      "era": "Современные"
+    },
+    {
+      "id": "ford-focus-2",
+      "brand": "Форд",
+      "model": "Фокус второго поколения",
+      "year_from": 2004,
+      "year_to": 2011,
+      "class": "Хэтчбек",
+      "region": "usa",
+      "era": "2000-е"
+    },
+    {
+      "id": "chevrolet-cruze",
+      "brand": "Шевроле",
+      "model": "Круз",
+      "year_from": 2008,
+      "year_to": 2016,
+      "class": "Седан",
+      "region": "usa",
+      "era": "2000-е"
+    }
+  ],
+  "rules": {
+    "display_language": "ru-RU",
+    "ui_must_be_russian": true,
+    "brand_names": "Использовать кириллическое написание названий марок в интерфейсе; оригинальное написание хранить только как необязательные внутренние метаданные.",
+    "no_english_ui": true,
+    "no_unverified_future_models": true,
+    "prices": "Не зашивать текущие рыночные цены навсегда; игровые цены генерировать по году, поколению, пробегу, состоянию, региону и спросу."
+  }
+}
