@@ -114,37 +114,68 @@ func _make_car(index: int) -> Node3D:
 	chrome.metallic = 0.85
 	chrome.roughness = 0.2
 
-	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(2.55, 0.62, 4.55)
+	var body_mesh := SphereMesh.new()
 	var body := MeshInstance3D.new()
 	body.mesh = body_mesh
-	body.position.y = 0.75
+	body.scale = Vector3(1.28, 0.31, 2.28)
+	body.position.y = 0.78
 	body.material_override = paint
 	root.add_child(body)
 
-	var hood_mesh := BoxMesh.new()
-	hood_mesh.size = Vector3(2.45, 0.17, 1.1)
+	var hood_mesh := SphereMesh.new()
 	var hood := MeshInstance3D.new()
 	hood.mesh = hood_mesh
-	hood.position = Vector3(0, 1.04, -1.58)
+	hood.scale = Vector3(1.19, 0.18, 0.78)
+	hood.position = Vector3(0, 0.94, -1.42)
 	hood.material_override = paint
 	root.add_child(hood)
 
-	var cabin_mesh := BoxMesh.new()
-	cabin_mesh.size = Vector3(1.92, 0.72, 2.15)
+	var trunk_mesh := SphereMesh.new()
+	var trunk := MeshInstance3D.new()
+	trunk.mesh = trunk_mesh
+	trunk.scale = Vector3(1.18, 0.17, 0.62)
+	trunk.position = Vector3(0, 0.94, 1.58)
+	trunk.material_override = paint
+	root.add_child(trunk)
+
+	var cabin_mesh := SphereMesh.new()
 	var cabin := MeshInstance3D.new()
 	cabin.mesh = cabin_mesh
-	cabin.position = Vector3(0, 1.37, -0.12)
+	cabin.scale = Vector3(0.96, 0.39, 1.12)
+	cabin.position = Vector3(0, 1.25, -0.02)
 	cabin.material_override = glass_mat
 	root.add_child(cabin)
 
-	var roof_mesh := BoxMesh.new()
-	roof_mesh.size = Vector3(1.78, 0.12, 1.7)
+	var roof_mesh := SphereMesh.new()
 	var roof := MeshInstance3D.new()
 	roof.mesh = roof_mesh
-	roof.position = Vector3(0, 1.79, -0.18)
+	roof.scale = Vector3(0.83, 0.075, 0.76)
+	roof.position = Vector3(0, 1.61, 0.02)
 	roof.material_override = paint
 	root.add_child(roof)
+
+	# Side window frames, mirrors and door trim.
+	for side in [-1.0, 1.0]:
+		var side_glass := _make_box_local(Vector3(0.035, 0.36, 1.42), Vector3(side * 0.91, 1.31, -0.02), Color("#101a24"))
+		root.add_child(side_glass)
+		var mirror := _make_box_local(Vector3(0.22, 0.12, 0.18), Vector3(side * 1.08, 1.24, -0.83), CAR_COLORS[index])
+		root.add_child(mirror)
+		var door_trim := _make_box_local(Vector3(0.025, 0.035, 1.25), Vector3(side * 1.275, 0.72, 0.05), Color("#aeb7bf"))
+		root.add_child(door_trim)
+
+	var windshield := _make_box_local(Vector3(1.58, 0.035, 0.48), Vector3(0, 1.39, -0.78), Color("#182630"))
+	windshield.rotation.x = -0.34
+	root.add_child(windshield)
+	var rear_glass := _make_box_local(Vector3(1.52, 0.035, 0.42), Vector3(0, 1.38, 0.78), Color("#182630"))
+	rear_glass.rotation.x = 0.34
+	root.add_child(rear_glass)
+
+	var front_grille := _make_box_local(Vector3(0.82, 0.20, 0.055), Vector3(0, 0.72, -2.25), Color("#171b20"))
+	root.add_child(front_grille)
+	var front_bumper := _make_box_local(Vector3(2.20, 0.13, 0.16), Vector3(0, 0.48, -2.25), chrome.albedo_color)
+	root.add_child(front_bumper)
+	var rear_bumper := _make_box_local(Vector3(2.20, 0.13, 0.16), Vector3(0, 0.48, 2.25), chrome.albedo_color)
+	root.add_child(rear_bumper)
 
 	for x in [-1.29, 1.29]:
 		for z in [-1.48, 1.48]:
@@ -169,9 +200,13 @@ func _make_car(index: int) -> Node3D:
 			hub.material_override = chrome
 			root.add_child(hub)
 
-	var front_lights := _make_box_local(Vector3(1.85, 0.16, 0.12), Vector3(0, 0.83, -2.29), Color("#e7e6d7"))
+	var front_lights := _make_box_local(Vector3(0.48, 0.15, 0.08), Vector3(-0.82, 0.91, -2.18), Color("#f0ead3"))
+	var front_light_right := _make_box_local(Vector3(0.48, 0.15, 0.08), Vector3(0.82, 0.91, -2.18), Color("#f0ead3"))
+	root.add_child(front_light_right)
 	root.add_child(front_lights)
-	var rear_lights := _make_box_local(Vector3(1.9, 0.14, 0.1), Vector3(0, 0.82, 2.29), Color("#b92530"))
+	var rear_lights := _make_box_local(Vector3(0.48, 0.14, 0.08), Vector3(-0.82, 0.88, 2.18), Color("#b92530"))
+	var rear_light_right := _make_box_local(Vector3(0.48, 0.14, 0.08), Vector3(0.82, 0.88, 2.18), Color("#b92530"))
+	root.add_child(rear_light_right)
 	root.add_child(rear_lights)
 	return root
 
