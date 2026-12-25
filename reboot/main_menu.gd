@@ -1,5 +1,16 @@
 extends Control
 const Premium = preload("res://reboot/premium_theme.gd")
+var cash: int = 500000
+var hud: Label
+var inventory: Array = []
+var listings: Array = [
+	{"name":"BMW 320i E46","price":290000,"value":350000,"condition":72},
+	{"name":"Mercedes-Benz C180 W203","price":245000,"value":310000,"condition":65},
+	{"name":"Toyota Corolla E120","price":180000,"value":230000,"condition":80},
+	{"name":"Volkswagen Golf IV","price":145000,"value":195000,"condition":60}
+]
+var rows: VBoxContainer
+var current_page: String
 var page: Label
 var detail: Label
 var preview: SubViewportContainer
@@ -33,7 +44,7 @@ func _ready() -> void:
 	var body := VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(body)
-	var hud := Label.new()
+	hud = Label.new()
 	hud.text = "День 1     •     Баланс: 500 000 ₽     •     Уровень 1"
 	body.add_child(hud)
 	page = Label.new()
@@ -47,6 +58,8 @@ func _ready() -> void:
 	detail = Label.new()
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(detail)
+	rows = VBoxContainer.new()
+	content.add_child(rows)
 	preview = SubViewportContainer.new()
 	preview.stretch = true
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -78,8 +91,64 @@ func _ready() -> void:
 	_navigate("Главная")
 
 func _navigate(destination: String) -> void:
+	current_page = destination
 	page.text = destination
-	preview.visible = destination == "Главная" or destination == "Мой гараж"
-	var descriptions := {"Главная": "Добро пожаловать. 3D-площадка ожидает автомобиль.", "Авторынок": "Каталог объявлений готовится к подключению.", "Аукцион": "Торги пока недоступны.", "Мой гараж": "Ваш автопарк пока пуст.", "Сервис и ремонт": "Модуль сервиса пока не подключён.", "Бизнес и развитие": "Статистика бизнеса пока недоступна.", "Настройки": "Настройки будут добавлены в следующей версии."}
-	detail.text = descriptions.get(destination, "")
-	Premium.reveal(detail)
+	hud.text = "Баланс: %s ₽     •     Автомобилей: %s" % [cash, inventory.size()]
+	for child in rows.get_children():
+		rows.remove_child(child)
+		child.queue_free()
+	preview.visible = false
+	detail.text = ""
+	match destination:
+		"Главная":
+			detail.text = "Ваш бизнес • Покупайте, ремонтируйте и продавайте автомобили."
+			_action("Перейти на авторынок", _navigate.bind("Авторынок"))
+		"Авторынок", "Аукцион":
+			detail.text = "Доступные объявления" if destination == "Авторынок" else "Моментальные ставки • скидка 5%"
+			for car in listings:
+				var cost: int = car.price if destination == "Авторынок" else int(car.price * 0.95)
+				_action("%s | %s ₽ | состояние %s%%" % [car.name, cost, car.condition], _buy.bind(car, cost))
+		"Мой гараж", "Сервис и ремонт":
+			detail.text = "Автомобилей в собственности: %s" % inventory.size()
+			for car in inventory:
+				if destination == "Мой гараж":
+					_action("Продать %s за %s ₽" % [car.name, _sale_price(car)], _sell.bind(car))
+				else:
+					_action("Ремонт %s | 20 000 ₽ | %s%%" % [car.name, car.condition], _repair.bind(car))
+		"Бизнес и развитие":
+			detail.text = "Капитал: %s ₽ • Автопарк: %s" % [cash, inventory.size()]
+		"Настройки":
+			detail.text = "Автономный режим • Русский язык"
+
+func _action(caption: String, callback: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.custom_minimum_size.y = 60
+	button.pressed.connect(callback)
+	rows.add_child(button)
+
+func _buy(car: Dictionary, cost: int) -> void:
+	if cash < cost:
+		detail.text = "Недостаточно средств"
+		return
+	cash -= cost
+	inventory.append(car.duplicate())
+	listings.erase(car)
+	_navigate("Мой гараж")
+
+func _sale_price(car: Dictionary) -> int:
+	return int(car.value * (0.6 + float(car.condition) * 0.004))
+
+func _sell(car: Dictionary) -> void:
+	cash += _sale_price(car)
+	inventory.erase(car)
+	listings.append(car)
+	_navigate("Мой гараж")
+
+func _repair(car: Dictionary) -> void:
+	if cash < 20000 or car.condition >= 100:
+		detail.text = "Ремонт недоступен"
+		return
+	cash -= 20000
+	car.condition = mini(100, car.condition + 25)
+	_navigate("Сервис и ремонт")
