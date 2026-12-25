@@ -1,7 +1,7 @@
 config_version=5
 
 [application]
-config/name="Перекуп авто\\nFREE UNION"
+config/name="Перекуп авто\nFREE UNION"
 run/main_scene="res://scenes/main.tscn"
 config/icon="res://assets/free_union_icon.svg"
 config/features=PackedStringArray("4.3", "GL Compatibility")
