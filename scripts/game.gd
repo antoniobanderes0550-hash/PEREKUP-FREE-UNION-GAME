@@ -179,7 +179,7 @@ func _build_ui() -> void:
 	action_button = Button.new()
 
 func _set_move(direction: String, pressed: bool) -> void:
-	var v := {"left":Vector2.LEFT,"right":Vector2.RIGHT,"forward":Vector2.UP,"back":Vector2.DOWN}[direction]
+	var v: Vector2 = {"left":Vector2.LEFT,"right":Vector2.RIGHT,"forward":Vector2.UP,"back":Vector2.DOWN}[direction]
 	if pressed:
 		touch_move += v
 	else:
