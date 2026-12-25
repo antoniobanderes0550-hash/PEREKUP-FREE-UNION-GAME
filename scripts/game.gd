@@ -1,86 +1,86 @@
 extends Node3D
 
 const SAVE_PATH := "user://free_union_save.cfg"
-const CAR_NAMES := ["Седан 2008 года", "Городской хэтчбек", "Семейный универсал"]
-const ASKING := [210000, 280000, 360000]
-const MARKET := [275000, 350000, 440000]
+const CAR_NAMES := ["Седан бизнес-класса", "Городской хэтчбек", "Семейный универсал", "Спортивное купе", "Премиальный внедорожник", "Немецкий седан"]
+const CAR_YEARS := [2012, 2015, 2011, 2014, 2016, 2013]
+const ASKING := [420000, 510000, 630000, 890000, 1250000, 970000]
+const MARKET := [560000, 650000, 790000, 1080000, 1480000, 1190000]
+const CAR_MILEAGE := [184000, 132000, 206000, 118000, 164000, 151000]
+const CAR_CONDITION := ["Хорошее", "Отличное", "Требует внимания", "Хорошее", "Хорошее", "Среднее"]
+const CAR_COLORS := [Color("#9b2730"), Color("#c5c9cc"), Color("#344e68"), Color("#7b3034"), Color("#24282c"), Color("#59616a")]
+const LOCATIONS := ["СОБСТВЕННЫЙ ГАРАЖ", "АВТОСАЛОН", "АВТОАУКЦИОН", "ТЮНИНГ-АТЕЛЬЕ", "СЕРВИСНЫЙ ЦЕНТР", "МАГАЗИН ЗАПЧАСТЕЙ"]
 
 var money := 500000
-var owned := -1
 var day := 1
-var camera_first_person := false
-var status := "Добро пожаловать на базу FREE UNION. Осмотрись и выбери автомобиль."
-var player: CharacterBody3D
-var cars: Array[Node3D] = []
-var camera: Camera3D
-var touch_move := Vector2.ZERO
-var money_label: Label
-var info_label: Label
+var owned_car := -1
+var selected_car := 0
+var current_location := 0
 var garage_level := 1
-var sold_cars: Array[int] = []
+var car_model: Node3D
+var car_pedestal: MeshInstance3D
+var camera: Camera3D
+var money_label: Label
+var location_label: Label
+var car_title: Label
+var car_details: Label
+var status_label: Label
+var action_panel: VBoxContainer
+var nav_buttons: Array[Button] = []
+var drag_active := false
+var last_drag_x := 0.0
+var auto_rotate := true
+var car_bought := false
+var owned_condition := 100
+var service_done := false
 
 func _ready() -> void:
 	_load_game()
-	_build_world()
-	for sold_index in sold_cars:
-		if sold_index >= 0 and sold_index < cars.size():
-			cars[sold_index].visible = false
-	_build_player()
-	_build_ui()
-	_refresh_ui()
+	_build_stage()
+	_build_interface()
+	_show_car()
+	_refresh()
 
-func _build_world() -> void:
-	var world_env := WorldEnvironment.new()
+func _build_stage() -> void:
+	var env_node := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#111820")
+	env.background_color = Color("#101318")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.72, 0.76, 0.82)
-	env.ambient_light_energy = 0.85
-	world_env.environment = env
-	add_child(world_env)
+	env.ambient_light_color = Color(0.72, 0.76, 0.84)
+	env.ambient_light_energy = 0.75
+	env_node.environment = env
+	add_child(env_node)
 
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 1.2
-	add_child(sun)
+	var key_light := DirectionalLight3D.new()
+	key_light.rotation_degrees = Vector3(-38, -28, 0)
+	key_light.light_energy = 1.35
+	add_child(key_light)
+	var fill := OmniLight3D.new()
+	fill.position = Vector3(-4, 4, 3)
+	fill.light_color = Color("#bd303b")
+	fill.light_energy = 2.2
+	fill.omni_range = 12
+	add_child(fill)
+	var rim := OmniLight3D.new()
+	rim.position = Vector3(4, 3, -3)
+	rim.light_color = Color("#8da8ca")
+	rim.light_energy = 1.8
+	rim.omni_range = 10
+	add_child(rim)
 
-	_box("Асфальт", Vector3(0, -0.18, 0), Vector3(38, 0.3, 38), Color("#252a30"))
-	_box("Площадка", Vector3(0, 0.0, 0), Vector3(30, 0.05, 27), Color("#42484e"))
-	for x in [-8.0, -3.0, 2.0, 7.0]:
-		_box("Разметка", Vector3(x, 0.04, -4.5), Vector3(0.12, 0.025, 8), Color("#d8d1a8"))
+	_make_box("Пол шоурума", Vector3(0, -0.28, 0), Vector3(24, 0.5, 22), Color("#20242a"), 0.45)
+	_make_box("Задняя панель", Vector3(0, 3.4, -7.8), Vector3(24, 7, 0.4), Color("#171a20"), 0.65)
+	_make_box("Красная линия", Vector3(0, 0.02, -7.52), Vector3(24, 0.08, 0.08), Color("#c22d39"), 0.3)
+	_make_box("Подиум", Vector3(0, 0.04, 0), Vector3(8.5, 0.24, 6.2), Color("#343940"), 0.28)
+	_make_box("Подиум свет", Vector3(0, 0.17, 3.08), Vector3(8.3, 0.035, 0.06), Color("#d3323c"), 0.2)
 
-	_build_garage()
+	camera = Camera3D.new()
+	camera.position = Vector3(0, 3.0, 10.5)
+	camera.look_at(Vector3(0, 1.05, 0), Vector3.UP)
+	camera.current = true
+	add_child(camera)
 
-	for i in range(3):
-		var car := _make_car(i)
-		car.position = Vector3(-6.0 + i * 6.0, 0.12, -2.5)
-		add_child(car)
-		cars.append(car)
-
-	_box("Дорога", Vector3(0, -0.02, 9), Vector3(38, 0.08, 6), Color("#171b20"))
-	_box("Бордюр", Vector3(0, 0.08, 5.8), Vector3(38, 0.18, 0.25), Color("#a33a37"))
-
-func _build_garage() -> void:
-	_box("Гараж задняя стена", Vector3(0, 2.0, -13.0), Vector3(15, 4, 0.45), Color("#24282d"))
-	_box("Гараж левая стена", Vector3(-7.3, 2.0, -9.5), Vector3(0.4, 4, 7), Color("#30343a"))
-	_box("Гараж правая стена", Vector3(7.3, 2.0, -9.5), Vector3(0.4, 4, 7), Color("#30343a"))
-	_box("Гараж крыша", Vector3(0, 4.1, -9.5), Vector3(15, 0.35, 7.5), Color("#171a1f"))
-	_box("Фасадная балка", Vector3(0, 3.65, -6.1), Vector3(14.5, 0.3, 0.35), Color("#a72e32"))
-	var sign := Label3D.new()
-	sign.name = "Неоновая вывеска FREE UNION"
-	sign.text = "FREE UNION"
-	sign.font_size = 96
-	sign.pixel_size = 0.012
-	sign.position = Vector3(0, 3.05, -5.86)
-	sign.modulate = Color("#ff343b")
-	sign.outline_size = 12
-	sign.outline_modulate = Color("#65151a")
-	sign.shaded = false
-	add_child(sign)
-	_box("Входной порог", Vector3(0, 0.06, -5.8), Vector3(12, 0.12, 0.35), Color("#b32f35"))
-
-func _box(label: String, pos: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
+func _make_box(label: String, pos: Vector3, size: Vector3, color: Color, roughness := 0.5) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	var node := MeshInstance3D.new()
@@ -90,268 +90,388 @@ func _box(label: String, pos: Vector3, size: Vector3, color: Color) -> MeshInsta
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
 	mat.metallic = 0.25
-	mat.roughness = 0.62
+	mat.roughness = roughness
 	node.material_override = mat
 	add_child(node)
 	return node
 
 func _make_car(index: int) -> Node3D:
 	var root := Node3D.new()
-	root.name = "Автомобиль_%d" % index
-	var colors := [Color("#a92e35"), Color("#c6c9ca"), Color("#315f83")]
-	var body := BoxMesh.new()
-	body.size = Vector3(2.4, 0.65, 4.2)
-	var shell := MeshInstance3D.new()
-	shell.mesh = body
-	shell.position.y = 0.65
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = colors[index]
-	mat.metallic = 0.55
-	mat.roughness = 0.32
-	shell.material_override = mat
-	root.add_child(shell)
-
-	var cabin := BoxMesh.new()
-	cabin.size = Vector3(1.85, 0.7, 2.1)
-	var glass := MeshInstance3D.new()
-	glass.mesh = cabin
-	glass.position = Vector3(0, 1.28, -0.15)
+	root.name = "3D автомобиль"
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = CAR_COLORS[index]
+	paint.metallic = 0.72
+	paint.roughness = 0.24
 	var glass_mat := StandardMaterial3D.new()
-	glass_mat.albedo_color = Color("#263943")
-	glass_mat.metallic = 0.35
-	glass_mat.roughness = 0.18
-	glass.material_override = glass_mat
-	root.add_child(glass)
+	glass_mat.albedo_color = Color("#17232d")
+	glass_mat.metallic = 0.4
+	glass_mat.roughness = 0.13
+	var tire_mat := StandardMaterial3D.new()
+	tire_mat.albedo_color = Color("#111315")
+	tire_mat.roughness = 0.85
+	var chrome := StandardMaterial3D.new()
+	chrome.albedo_color = Color("#aeb7bf")
+	chrome.metallic = 0.85
+	chrome.roughness = 0.2
 
-	for x in [-1.22, 1.22]:
-		for z in [-1.35, 1.35]:
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(2.55, 0.62, 4.55)
+	var body := MeshInstance3D.new()
+	body.mesh = body_mesh
+	body.position.y = 0.75
+	body.material_override = paint
+	root.add_child(body)
+
+	var hood_mesh := BoxMesh.new()
+	hood_mesh.size = Vector3(2.45, 0.17, 1.1)
+	var hood := MeshInstance3D.new()
+	hood.mesh = hood_mesh
+	hood.position = Vector3(0, 1.04, -1.58)
+	hood.material_override = paint
+	root.add_child(hood)
+
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = Vector3(1.92, 0.72, 2.15)
+	var cabin := MeshInstance3D.new()
+	cabin.mesh = cabin_mesh
+	cabin.position = Vector3(0, 1.37, -0.12)
+	cabin.material_override = glass_mat
+	root.add_child(cabin)
+
+	var roof_mesh := BoxMesh.new()
+	roof_mesh.size = Vector3(1.78, 0.12, 1.7)
+	var roof := MeshInstance3D.new()
+	roof.mesh = roof_mesh
+	roof.position = Vector3(0, 1.79, -0.18)
+	roof.material_override = paint
+	root.add_child(roof)
+
+	for x in [-1.29, 1.29]:
+		for z in [-1.48, 1.48]:
 			var wheel := MeshInstance3D.new()
-			var cylinder := CylinderMesh.new()
-			cylinder.top_radius = 0.38
-			cylinder.bottom_radius = 0.38
-			cylinder.height = 0.22
-			wheel.mesh = cylinder
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.43
+			wheel_mesh.bottom_radius = 0.43
+			wheel_mesh.height = 0.24
+			wheel.mesh = wheel_mesh
 			wheel.rotation_degrees.z = 90
-			wheel.position = Vector3(x, 0.42, z)
-			var wheel_mat := StandardMaterial3D.new()
-			wheel_mat.albedo_color = Color("#111315")
-			wheel.material_override = wheel_mat
+			wheel.position = Vector3(x, 0.48, z)
+			wheel.material_override = tire_mat
 			root.add_child(wheel)
+			var hub := MeshInstance3D.new()
+			var hub_mesh := CylinderMesh.new()
+			hub_mesh.top_radius = 0.19
+			hub_mesh.bottom_radius = 0.19
+			hub_mesh.height = 0.25
+			hub.mesh = hub_mesh
+			hub.rotation_degrees.z = 90
+			hub.position = Vector3(x * 1.01, 0.48, z)
+			hub.material_override = chrome
+			root.add_child(hub)
+
+	var front_lights := _make_box_local(Vector3(1.85, 0.16, 0.12), Vector3(0, 0.83, -2.29), Color("#e7e6d7"))
+	root.add_child(front_lights)
+	var rear_lights := _make_box_local(Vector3(1.9, 0.14, 0.1), Vector3(0, 0.82, 2.29), Color("#b92530"))
+	root.add_child(rear_lights)
 	return root
 
-func _build_player() -> void:
-	player = CharacterBody3D.new()
-	player.position = Vector3(0, 0.15, 5)
-	add_child(player)
-	var collision := CollisionShape3D.new()
-	var capsule_shape := CapsuleShape3D.new()
-	capsule_shape.radius = 0.34
-	capsule_shape.height = 1.7
-	collision.shape = capsule_shape
-	collision.position.y = 0.85
-	player.add_child(collision)
+func _make_box_local(size: Vector3, pos: Vector3, color: Color) -> MeshInstance3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.position = pos
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 0.45
+	node.material_override = mat
+	return node
 
-	var avatar := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.34
-	capsule.height = 1.7
-	avatar.mesh = capsule
-	avatar.position.y = 0.85
-	var avatar_mat := StandardMaterial3D.new()
-	avatar_mat.albedo_color = Color("#b77d57")
-	avatar.material_override = avatar_mat
-	player.add_child(avatar)
+func _show_car() -> void:
+	if is_instance_valid(car_model):
+		car_model.queue_free()
+	car_model = _make_car(selected_car)
+	car_model.position = Vector3(0, 0.28, 0)
+	add_child(car_model)
+	car_model.rotation.y = -0.28
+	car_title.text = "%s  •  %d" % [CAR_NAMES[selected_car], CAR_YEARS[selected_car]]
+	var price := ASKING[selected_car]
+	car_details.text = "ПРОБЕГ  %s км     СОСТОЯНИЕ  %s\nЦЕНА ПРОДАВЦА  %s ₽     РЫНОК  %s ₽" % [_format_number(CAR_MILEAGE[selected_car]), CAR_CONDITION[selected_car], _format_number(price), _format_number(MARKET[selected_car])]
+	if current_location == 0:
+		car_details.text = "АВТОМОБИЛЕЙ В ПАРКЕ: %s     УРОВЕНЬ ГАРАЖА: %d" % [("1" if owned_car >= 0 else "0"), garage_level]
 
-	camera = Camera3D.new()
-	camera.position = Vector3(0, 3.0, 6.5)
-	camera.rotation_degrees = Vector3(-18, 0, 0)
-	camera.current = true
-	player.add_child(camera)
-
-func _build_ui() -> void:
+func _build_interface() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
 
-	var panel := PanelContainer.new()
-	panel.position = Vector2(18, 18)
-	panel.custom_minimum_size = Vector2(410, 150)
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.055, 0.065, 0.078, 0.94)
-	panel_style.border_color = Color("#b72e35")
-	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(12)
-	panel.add_theme_stylebox_override("panel", panel_style)
-	layer.add_child(panel)
-
-	var column := VBoxContainer.new()
-	panel.add_child(column)
+	var header := PanelContainer.new()
+	header.anchor_right = 1.0
+	header.offset_left = 18
+	header.offset_top = 14
+	header.offset_right = -18
+	header.offset_bottom = 78
+	root.add_child(header)
+	_style_panel(header, Color("#11151b"), Color("#a72c36"))
+	var header_row := HBoxContainer.new()
+	header_row.add_theme_constant_override("separation", 22)
+	header.add_child(header_row)
+	var brand := Label.new()
+	brand.text = "FREE UNION"
+	brand.add_theme_font_size_override("font_size", 27)
+	brand.add_theme_color_override("font_color", Color("#f34a52"))
+	header_row.add_child(brand)
+	var subtitle := Label.new()
+	subtitle.text = "АВТОМОБИЛЬНЫЙ БИЗНЕС"
+	subtitle.add_theme_font_size_override("font_size", 15)
+	subtitle.add_theme_color_override("font_color", Color("#c5c9ce"))
+	header_row.add_child(subtitle)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_row.add_child(spacer)
 	money_label = Label.new()
-	money_label.add_theme_font_size_override("font_size", 25)
-	money_label.add_theme_color_override("font_color", Color("#ff555b"))
-	column.add_child(money_label)
+	money_label.add_theme_font_size_override("font_size", 23)
+	money_label.add_theme_color_override("font_color", Color("#f3f3f3"))
+	header_row.add_child(money_label)
 
-	var title := Label.new()
-	title.text = "ПЕРЕКУП • FREE UNION"
-	title.add_theme_font_size_override("font_size", 18)
-	title.add_theme_color_override("font_color", Color("#f0f0f0"))
-	column.add_child(title)
+	var nav := PanelContainer.new()
+	nav.anchor_left = 0.0
+	nav.anchor_top = 0.5
+	nav.anchor_bottom = 0.5
+	nav.offset_left = 18
+	nav.offset_top = -190
+	nav.offset_right = 230
+	nav.offset_bottom = 190
+	root.add_child(nav)
+	_style_panel(nav, Color("#11151b"), Color("#343a43"))
+	var nav_col := VBoxContainer.new()
+	nav_col.add_theme_constant_override("separation", 8)
+	nav.add_child(nav_col)
+	for i in range(LOCATIONS.size()):
+		var b := Button.new()
+		b.text = LOCATIONS[i]
+		b.custom_minimum_size = Vector2(190, 48)
+		b.add_theme_font_size_override("font_size", 13)
+		b.pressed.connect(_go_to_location.bind(i))
+		nav_col.add_child(b)
+		nav_buttons.append(b)
 
-	info_label = Label.new()
-	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_label.custom_minimum_size = Vector2(380, 52)
-	info_label.add_theme_color_override("font_color", Color("#d2d5d8"))
-	column.add_child(info_label)
+	var right := PanelContainer.new()
+	right.anchor_left = 1.0
+	right.anchor_right = 1.0
+	right.anchor_top = 0.5
+	right.anchor_bottom = 0.5
+	right.offset_left = -360
+	right.offset_top = -185
+	right.offset_right = -18
+	right.offset_bottom = 190
+	root.add_child(right)
+	_style_panel(right, Color("#11151b"), Color("#a72c36"))
+	var right_col := VBoxContainer.new()
+	right_col.add_theme_constant_override("separation", 12)
+	right.add_child(right_col)
+	location_label = Label.new()
+	location_label.add_theme_font_size_override("font_size", 15)
+	location_label.add_theme_color_override("font_color", Color("#ef555b"))
+	right_col.add_child(location_label)
+	car_title = Label.new()
+	car_title.add_theme_font_size_override("font_size", 21)
+	car_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right_col.add_child(car_title)
+	car_details = Label.new()
+	car_details.add_theme_font_size_override("font_size", 14)
+	car_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	car_details.custom_minimum_size = Vector2(300, 85)
+	car_details.add_theme_color_override("font_color", Color("#c5c9ce"))
+	right_col.add_child(car_details)
+	var previous := Button.new()
+	previous.text = "← ПРЕДЫДУЩИЙ АВТОМОБИЛЬ"
+	previous.pressed.connect(_previous_car)
+	right_col.add_child(previous)
+	var next := Button.new()
+	next.text = "СЛЕДУЮЩИЙ АВТОМОБИЛЬ →"
+	next.pressed.connect(_next_car)
+	right_col.add_child(next)
+	var inspect := Button.new()
+	inspect.text = "ОТКРЫТЬ КАРТОЧКУ И ДОКУМЕНТЫ"
+	inspect.pressed.connect(_inspect_documents)
+	right_col.add_child(inspect)
+	action_panel = right_col
 
-	var movement := HBoxContainer.new()
-	movement.anchor_left = 0.0
-	movement.anchor_top = 1.0
-	movement.anchor_right = 0.0
-	movement.anchor_bottom = 1.0
-	movement.position = Vector2(18, -92)
-	layer.add_child(movement)
-	_add_hold_button(movement, "◀", "left")
-	_add_hold_button(movement, "▲", "forward")
-	_add_hold_button(movement, "▼", "back")
-	_add_hold_button(movement, "▶", "right")
+	var bottom := PanelContainer.new()
+	bottom.anchor_left = 0.5
+	bottom.anchor_right = 0.5
+	bottom.anchor_top = 1.0
+	bottom.anchor_bottom = 1.0
+	bottom.offset_left = -270
+	bottom.offset_top = -82
+	bottom.offset_right = 270
+	bottom.offset_bottom = -14
+	root.add_child(bottom)
+	_style_panel(bottom, Color("#11151b"), Color("#a72c36"))
+	var bottom_row := HBoxContainer.new()
+	bottom_row.add_theme_constant_override("separation", 10)
+	bottom.add_child(bottom_row)
+	_add_bottom_button(bottom_row, "КУПИТЬ", _buy_car)
+	_add_bottom_button(bottom_row, "ПРОДАТЬ", _sell_car)
+	_add_bottom_button(bottom_row, "ТАКСИ", _call_taxi)
+	_add_bottom_button(bottom_row, "ЭВАКУАТОР", _call_tow)
 
-	var actions := VBoxContainer.new()
-	actions.anchor_left = 1.0
-	actions.anchor_right = 1.0
-	actions.anchor_top = 0.5
-	actions.anchor_bottom = 0.5
-	actions.position = Vector2(-205, -150)
-	layer.add_child(actions)
-	_add_action_button(actions, "КАМЕРА", _toggle_camera)
-	_add_action_button(actions, "ОСМОТР", _inspect)
-	_add_action_button(actions, "КУПИТЬ", _buy)
-	_add_action_button(actions, "ПРОДАТЬ", _sell)
-	_add_action_button(actions, "СОХРАНИТЬ", _save_with_notice)
+	status_label = Label.new()
+	status_label.anchor_left = 0.5
+	status_label.anchor_right = 0.5
+	status_label.anchor_top = 1.0
+	status_label.anchor_bottom = 1.0
+	status_label.offset_left = -330
+	status_label.offset_top = -116
+	status_label.offset_right = 330
+	status_label.offset_bottom = -88
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_label.add_theme_color_override("font_color", Color("#f0d4d5"))
+	root.add_child(status_label)
 
-func _add_hold_button(parent: Control, caption: String, direction: String) -> void:
-	var button := Button.new()
-	button.text = caption
-	button.custom_minimum_size = Vector2(66, 62)
-	button.add_theme_font_size_override("font_size", 24)
-	button.button_down.connect(func(): _set_move(direction, true))
-	button.button_up.connect(func(): _set_move(direction, false))
-	parent.add_child(button)
+func _style_panel(panel: PanelContainer, bg: Color, border: Color) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(9)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 9
+	style.content_margin_bottom = 9
+	panel.add_theme_stylebox_override("panel", style)
 
-func _add_action_button(parent: Control, caption: String, callback: Callable) -> void:
-	var button := Button.new()
-	button.text = caption
-	button.custom_minimum_size = Vector2(178, 48)
-	button.pressed.connect(callback)
-	parent.add_child(button)
+func _add_bottom_button(parent: HBoxContainer, caption: String, callback: Callable) -> void:
+	var b := Button.new()
+	b.text = caption
+	b.custom_minimum_size = Vector2(122, 48)
+	b.pressed.connect(callback)
+	parent.add_child(b)
 
-func _set_move(direction: String, pressed: bool) -> void:
-	var vector: Vector2 = {"left": Vector2.LEFT, "right": Vector2.RIGHT, "forward": Vector2.UP, "back": Vector2.DOWN}[direction]
-	if pressed:
-		touch_move += vector
+func _go_to_location(index: int) -> void:
+	current_location = index
+	var colors := [Color("#101318"), Color("#111821"), Color("#17151a"), Color("#1a1216"), Color("#15191c"), Color("#17191b")]
+	var env_node := get_node_or_null("WorldEnvironment") as WorldEnvironment
+	if env_node and env_node.environment:
+		env_node.environment.background_color = colors[index]
+	location_label.text = LOCATIONS[index]
+	match index:
+		0: status_label.text = "ТВОЯ БАЗА. Здесь хранятся купленные автомобили и развивается компания."
+		1: status_label.text = "АВТОСАЛОН. Выбирай машину из каталога и проверяй документы."
+		2: status_label.text = "АУКЦИОН. Ставки, конкуренты и ограниченное время на покупку."
+		3: status_label.text = "ТЮНИНГ-АТЕЛЬЕ. Внешний вид, колёса, окраска и доработки."
+		4: status_label.text = "СЕРВИС. Диагностика, ремонт и оценка предстоящих расходов."
+		5: status_label.text = "МАГАЗИН ЗАПЧАСТЕЙ. Подбор деталей под выбранный автомобиль."
+	for i in range(nav_buttons.size()):
+		nav_buttons[i].modulate = Color("#ff777d") if i == index else Color("#ffffff")
+	_refresh()
+
+func _previous_car() -> void:
+	selected_car = (selected_car - 1 + CAR_NAMES.size()) % CAR_NAMES.size()
+	_show_car()
+	_refresh()
+
+func _next_car() -> void:
+	selected_car = (selected_car + 1) % CAR_NAMES.size()
+	_show_car()
+	_refresh()
+
+func _inspect_documents() -> void:
+	status_label.text = "ЭЛЕКТРОННОЕ ДОСЬЕ • %s • %d год • пробег %s км • ПТС: оригинал • владельцев: 2 • залог: не обнаружен (игровые данные)." % [CAR_NAMES[selected_car], CAR_YEARS[selected_car], _format_number(CAR_MILEAGE[selected_car])]
+
+func _buy_car() -> void:
+	if current_location == 0:
+		status_label.text = "Это твоя база. Перейди в автосалон или на аукцион."
+	elif owned_car >= 0:
+		status_label.text = "Сначала продай или отправь в ремонт автомобиль, который уже куплен."
+	elif money < ASKING[selected_car]:
+		status_label.text = "Недостаточно средств. Нужен капитал %s ₽." % _format_number(ASKING[selected_car])
 	else:
-		touch_move -= vector
-
-func _physics_process(delta: float) -> void:
-	var input := touch_move
-	if Input.is_key_pressed(KEY_W): input.y -= 1
-	if Input.is_key_pressed(KEY_S): input.y += 1
-	if Input.is_key_pressed(KEY_A): input.x -= 1
-	if Input.is_key_pressed(KEY_D): input.x += 1
-	var direction := Vector3(input.x, 0, input.y).normalized()
-	player.velocity.x = direction.x * 5.0
-	player.velocity.z = direction.z * 5.0
-	player.velocity.y = -9.8
-	player.move_and_slide()
-	if direction.length() > 0.1:
-		player.rotation.y = lerp_angle(player.rotation.y, atan2(-direction.x, -direction.z), delta * 8.0)
-
-func _toggle_camera() -> void:
-	camera_first_person = not camera_first_person
-	if camera_first_person:
-		camera.position = Vector3(0, 1.55, -0.05)
-		camera.rotation_degrees = Vector3.ZERO
-		status = "Камера от первого лица."
-	else:
-		camera.position = Vector3(0, 3.0, 6.5)
-		camera.rotation_degrees = Vector3(-18, 0, 0)
-		status = "Камера от третьего лица."
-	_refresh_ui()
-
-func _nearest_car() -> int:
-	var best := -1
-	var distance := 999.0
-	for i in range(cars.size()):
-		if is_instance_valid(cars[i]):
-			var current_distance := player.global_position.distance_to(cars[i].global_position)
-			if current_distance < distance:
-				distance = current_distance
-				best = i
-	return best if distance < 8.0 else -1
-
-func _inspect() -> void:
-	var index := _nearest_car()
-	if index < 0:
-		status = "Подойди ближе к автомобилю."
-	elif owned == index:
-		status = "Это твой автомобиль. Его можно выставить на продажу."
-	else:
-		status = "%s. Цена продавца: %s ₽. Ориентир рынка: %s ₽. Осмотри кузов и технику." % [CAR_NAMES[index], _fmt(ASKING[index]), _fmt(MARKET[index])]
-	_refresh_ui()
-
-func _buy() -> void:
-	var index := _nearest_car()
-	if index < 0:
-		status = "Подойди к машине, чтобы начать сделку."
-	elif owned >= 0:
-		status = "Сначала продай автомобиль, который уже принадлежит тебе."
-	elif money < ASKING[index]:
-		status = "Не хватает денег на покупку."
-	else:
-		money -= ASKING[index]
-		owned = index
-		status = "Сделка состоялась. Автомобиль теперь твой. Подготовь его к продаже."
+		money -= ASKING[selected_car]
+		owned_car = selected_car
+		car_bought = true
+		owned_condition = 100
+		status_label.text = "СДЕЛКА ЗАКРЫТА. Автомобиль приобретён за %s ₽. Вызови эвакуатор, чтобы доставить его на базу." % _format_number(ASKING[selected_car])
 	_save_game()
-	_refresh_ui()
+	_refresh()
 
-func _sell() -> void:
-	if owned < 0:
-		status = "У тебя пока нет автомобиля на продажу."
+func _sell_car() -> void:
+	if owned_car < 0:
+		status_label.text = "В гараже пока нет автомобиля для продажи."
 	else:
-		var profit := MARKET[owned] - ASKING[owned]
-		money += MARKET[owned]
-		status = "Автомобиль продан за %s ₽. Валовая разница: %s ₽." % [_fmt(MARKET[owned]), _fmt(profit)]
-		cars[owned].visible = false
-		if not sold_cars.has(owned):
-			sold_cars.append(owned)
-		owned = -1
+		var sale := MARKET[owned_car]
+		money += sale
+		status_label.text = "АВТОМОБИЛЬ ПРОДАН ЗА %s ₽. Сделка завершена." % _format_number(sale)
+		owned_car = -1
+		car_bought = false
 	_save_game()
-	_refresh_ui()
+	_refresh()
 
-func _fmt(value: int) -> String:
-	return "%s" % value
-
-func _refresh_ui() -> void:
-	money_label.text = "КАПИТАЛ: %s ₽   •   ДЕНЬ %d" % [_fmt(money), day]
-	info_label.text = status
-
-func _save_with_notice() -> void:
+func _call_taxi() -> void:
+	if money < 700:
+		status_label.text = "Недостаточно денег на такси. Поездка стоит 700 ₽."
+		return
+	money -= 700
+	status_label.text = "Такси вызвано. Перемещение между локациями завершено. Списано 700 ₽."
 	_save_game()
-	status = "Прогресс сохранён на устройстве."
-	_refresh_ui()
+	_refresh()
+
+func _call_tow() -> void:
+	if owned_car < 0:
+		status_label.text = "Эвакуатор вызывается только для перевозки купленного автомобиля."
+		return
+	if money < 4500:
+		status_label.text = "Недостаточно денег на эвакуатор. Перевозка стоит 4 500 ₽."
+		return
+	money -= 4500
+	status_label.text = "Эвакуатор доставил %s на базу FREE UNION. Списано 4 500 ₽." % CAR_NAMES[owned_car]
+	current_location = 0
+	_go_to_location(0)
+	_save_game()
+	_refresh()
+
+func _process(delta: float) -> void:
+	if is_instance_valid(car_model) and auto_rotate and not drag_active:
+		car_model.rotate_y(delta * 0.22)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		drag_active = event.pressed
+	elif event is InputEventScreenDrag and drag_active and is_instance_valid(car_model):
+		car_model.rotate_y(event.relative.x * 0.008)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		drag_active = event.pressed
+	elif event is InputEventMouseMotion and drag_active and is_instance_valid(car_model):
+		car_model.rotate_y(event.relative.x * 0.008)
+
+func _refresh() -> void:
+	money_label.text = "КАПИТАЛ  %s ₽   •   ДЕНЬ %d" % [_format_number(money), day]
+	if current_location == 0 and owned_car >= 0:
+		car_title.text = "В ПАРКЕ: " + CAR_NAMES[owned_car]
+		car_details.text = "СТАТУС  В СОБСТВЕННОСТИ\nОЦЕНОЧНАЯ ЦЕНА  %s ₽\nСОСТОЯНИЕ  %d%%" % [_format_number(MARKET[owned_car]), owned_condition]
+	elif current_location != 0:
+		location_label.text = LOCATIONS[current_location]
+
+func _format_number(value: int) -> String:
+	return String.num_int64(value).reverse().insert_commas()
 
 func _save_game() -> void:
-	var config := ConfigFile.new()
-	config.set_value("career", "money", money)
-	config.set_value("career", "day", day)
-	config.set_value("career", "owned", owned)
-	config.set_value("career", "garage_level", garage_level)
-	config.set_value("career", "sold_cars", sold_cars)
-	config.save(SAVE_PATH)
+	var cfg := ConfigFile.new()
+	cfg.set_value("career", "money", money)
+	cfg.set_value("career", "day", day)
+	cfg.set_value("career", "owned_car", owned_car)
+	cfg.set_value("career", "garage_level", garage_level)
+	cfg.save(SAVE_PATH)
 
 func _load_game() -> void:
-	var config := ConfigFile.new()
-	if config.load(SAVE_PATH) == OK:
-		money = int(config.get_value("career", "money", 500000))
-		day = int(config.get_value("career", "day", 1))
-		owned = int(config.get_value("career", "owned", -1))
-		garage_level = int(config.get_value("career", "garage_level", 1))
-		sold_cars.assign(config.get_value("career", "sold_cars", []))
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) == OK:
+		money = int(cfg.get_value("career", "money", 500000))
+		day = int(cfg.get_value("career", "day", 1))
+		owned_car = int(cfg.get_value("career", "owned_car", -1))
+		garage_level = int(cfg.get_value("career", "garage_level", 1))
