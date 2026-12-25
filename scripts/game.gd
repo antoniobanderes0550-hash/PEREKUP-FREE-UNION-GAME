@@ -197,7 +197,7 @@ func _show_car() -> void:
 	add_child(car_model)
 	car_model.rotation.y = -0.28
 	car_title.text = "%s  •  %d" % [CAR_NAMES[selected_car], CAR_YEARS[selected_car]]
-	var price := ASKING[selected_car]
+	var price: int = ASKING[selected_car]
 	car_details.text = "ПРОБЕГ  %s км     СОСТОЯНИЕ  %s\nЦЕНА ПРОДАВЦА  %s ₽     РЫНОК  %s ₽" % [_format_number(CAR_MILEAGE[selected_car]), CAR_CONDITION[selected_car], _format_number(price), _format_number(MARKET[selected_car])]
 	if current_location == 0:
 		car_details.text = "АВТОМОБИЛЕЙ В ПАРКЕ: %s     УРОВЕНЬ ГАРАЖА: %d" % [("1" if owned_car >= 0 else "0"), garage_level]
@@ -404,7 +404,7 @@ func _sell_car() -> void:
 	if owned_car < 0:
 		status_label.text = "В гараже пока нет автомобиля для продажи."
 	else:
-		var sale := MARKET[owned_car]
+		var sale: int = MARKET[owned_car]
 		money += sale
 		status_label.text = "АВТОМОБИЛЬ ПРОДАН ЗА %s ₽. Сделка завершена." % _format_number(sale)
 		owned_car = -1
