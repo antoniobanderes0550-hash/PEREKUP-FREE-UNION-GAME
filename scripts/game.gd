@@ -458,7 +458,13 @@ func _refresh() -> void:
 		location_label.text = LOCATIONS[current_location]
 
 func _format_number(value: int) -> String:
-	return String.num_int64(value).reverse().insert_commas()
+	var raw := str(value)
+	var formatted := ""
+	for i in range(raw.length()):
+		if i > 0 and (raw.length() - i) % 3 == 0:
+			formatted += " "
+		formatted += raw[i]
+	return formatted
 
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
