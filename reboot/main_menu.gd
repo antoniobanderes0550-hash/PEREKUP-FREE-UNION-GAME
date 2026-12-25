@@ -11,6 +11,8 @@ var listings: Array = [
 ]
 var rows: VBoxContainer
 var current_page: String
+var dashboard: HBoxContainer
+var stats: VBoxContainer
 var page: Label
 var detail: Label
 var preview: SubViewportContainer
@@ -29,15 +31,16 @@ func _ready() -> void:
 	root.offset_bottom = -24
 	add_child(root)
 	var nav := VBoxContainer.new()
-	nav.custom_minimum_size.x = 290
+	nav.custom_minimum_size.x = 330
+	nav.add_theme_constant_override("separation", 7)
 	root.add_child(nav)
 	var logo := Label.new()
-	logo.text = "ПЕРЕКУП\nFREE UNION"
+	logo.text = "ПЕРЕКУП\nFREE UNION\nСимулятор автобизнеса"
 	logo.theme_type_variation = "HeroTitle"
 	nav.add_child(logo)
-	for name_text in ["Главная", "Авторынок", "Аукцион", "Мой гараж", "Сервис и ремонт", "Бизнес и развитие", "Настройки"]:
+	for name_text in ["Главная", "Авторынок", "Аукцион", "Мой гараж", "Сервис и ремонт", "Бизнес и развитие", "Задания", "Настройки"]:
 		var b := Button.new()
-		b.text = name_text
+		b.text = "Продолжить игру" if name_text == "Главная" else name_text
 		b.custom_minimum_size.y = 58
 		b.pressed.connect(_navigate.bind(name_text))
 		nav.add_child(b)
@@ -64,6 +67,17 @@ func _ready() -> void:
 	preview.stretch = true
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(preview)
+	stats = VBoxContainer.new()
+	content.add_child(stats)
+	dashboard = HBoxContainer.new()
+	body.add_child(dashboard)
+	for entry in [["Новые объявления", "Авторынок"], ["Динамика цен", "Бизнес и развитие"], ["События и бонусы", "Задания"]]:
+		var tile := Button.new()
+		tile.text = entry[0]
+		tile.custom_minimum_size.y = 80
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.pressed.connect(_navigate.bind(entry[1]))
+		dashboard.add_child(tile)
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -97,12 +111,21 @@ func _navigate(destination: String) -> void:
 	for child in rows.get_children():
 		rows.remove_child(child)
 		child.queue_free()
-	preview.visible = false
+	preview.visible = destination == "Главная"
+	dashboard.visible = destination == "Главная"
+	stats.visible = destination == "Главная"
+	for child in stats.get_children():
+		stats.remove_child(child)
+		child.queue_free()
+	if destination == "Главная":
+		var summary := Label.new()
+		summary.text = "Мой автопарк: %s   •   Репутация: 0%%" % inventory.size()
+		stats.add_child(summary)
 	detail.text = ""
 	match destination:
 		"Главная":
 			detail.text = "Ваш бизнес • Покупайте, ремонтируйте и продавайте автомобили."
-			_action("Перейти на авторынок", _navigate.bind("Авторынок"))
+
 		"Авторынок", "Аукцион":
 			detail.text = "Доступные объявления" if destination == "Авторынок" else "Моментальные ставки • скидка 5%"
 			for car in listings:
@@ -117,6 +140,9 @@ func _navigate(destination: String) -> void:
 					_action("Ремонт %s | 20 000 ₽ | %s%%" % [car.name, car.condition], _repair.bind(car))
 		"Бизнес и развитие":
 			detail.text = "Капитал: %s ₽ • Автопарк: %s" % [cash, inventory.size()]
+		"Задания":
+			detail.text = "Первый автомобиль: купите машину на авторынке."
+			_action("Открыть авторынок", _navigate.bind("Авторынок"))
 		"Настройки":
 			detail.text = "Автономный режим • Русский язык"
 
