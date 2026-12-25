@@ -32,6 +32,7 @@ var auto_rotate := true
 var car_bought := false
 var owned_condition := 100
 var service_done := false
+var owned_delivered := false
 
 func _ready() -> void:
 	_load_game()
@@ -426,6 +427,8 @@ func _inspect_documents() -> void:
 func _buy_car() -> void:
 	if current_location == 0:
 		status_label.text = "Это твоя база. Перейди в автосалон или на аукцион."
+	elif current_location != 1 and current_location != 2:
+		status_label.text = "Покупка доступна только в автосалоне или на аукционе."
 	elif owned_car >= 0:
 		status_label.text = "Сначала продай или отправь в ремонт автомобиль, который уже куплен."
 	elif money < ASKING[selected_car]:
@@ -434,7 +437,9 @@ func _buy_car() -> void:
 		money -= ASKING[selected_car]
 		owned_car = selected_car
 		car_bought = true
-		owned_condition = 100
+		owned_condition = [78, 55, 72, 65, 60, 92][selected_car]
+		owned_delivered = false
+		service_done = false
 		status_label.text = "СДЕЛКА ЗАКРЫТА. Автомобиль приобретён за %s ₽. Вызови эвакуатор, чтобы доставить его на базу." % _format_number(ASKING[selected_car])
 	_save_game()
 	_refresh()
@@ -442,12 +447,16 @@ func _buy_car() -> void:
 func _sell_car() -> void:
 	if owned_car < 0:
 		status_label.text = "В гараже пока нет автомобиля для продажи."
+	elif not owned_delivered:
+		status_label.text = "Сначала доставь автомобиль на базу эвакуатором."
 	else:
-		var sale: int = MARKET[owned_car]
+		var sale: int = int(MARKET[owned_car] * (0.55 + 0.45 * owned_condition / 100.0))
 		money += sale
 		status_label.text = "АВТОМОБИЛЬ ПРОДАН ЗА %s ₽. Сделка завершена." % _format_number(sale)
 		owned_car = -1
 		car_bought = false
+		owned_delivered = false
+		day += 1
 	_save_game()
 	_refresh()
 
@@ -482,10 +491,14 @@ func _call_tow() -> void:
 	if owned_car < 0:
 		status_label.text = "Эвакуатор вызывается только для перевозки купленного автомобиля."
 		return
+	if owned_delivered:
+		status_label.text = "Автомобиль уже доставлен на базу."
+		return
 	if money < 4500:
 		status_label.text = "Недостаточно денег на эвакуатор. Перевозка стоит 4 500 ₽."
 		return
 	money -= 4500
+	owned_delivered = true
 	status_label.text = "Эвакуатор доставил %s на базу FREE UNION. Списано 4 500 ₽." % CAR_NAMES[owned_car]
 	current_location = 0
 	_go_to_location(0)
@@ -529,6 +542,8 @@ func _save_game() -> void:
 	cfg.set_value("career", "day", day)
 	cfg.set_value("career", "owned_car", owned_car)
 	cfg.set_value("career", "garage_level", garage_level)
+	cfg.set_value("career", "owned_condition", owned_condition)
+	cfg.set_value("career", "owned_delivered", owned_delivered)
 	cfg.save(SAVE_PATH)
 
 func _load_game() -> void:
@@ -538,3 +553,5 @@ func _load_game() -> void:
 		day = int(cfg.get_value("career", "day", 1))
 		owned_car = int(cfg.get_value("career", "owned_car", -1))
 		garage_level = int(cfg.get_value("career", "garage_level", 1))
+		owned_condition = int(cfg.get_value("career", "owned_condition", 100))
+		owned_delivered = bool(cfg.get_value("career", "owned_delivered", owned_car >= 0))
