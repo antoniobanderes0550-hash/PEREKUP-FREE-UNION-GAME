@@ -27,109 +27,109 @@
       "brands": [
         "ВАЗ",
         "ГАЗ",
-        "Москвич",
+        "MOSKVICH",
         "УАЗ",
         "ЗАЗ",
         "ИЖ",
         "АЗЛК",
         "ЛуАЗ",
         "ЗИЛ",
-        "КамАЗ",
+        "КАМАЗ",
         "ПАЗ",
-        "Лада"
+        "LADA"
       ]
     },
     {
       "id": "europe",
       "name": "Европа",
       "brands": [
-        "БМВ",
-        "Мерседес-Бенц",
-        "Ауди",
-        "Фольксваген",
-        "Порше",
-        "Опель",
-        "Шкода",
-        "Рено",
-        "Пежо",
-        "Ситроен",
-        "Вольво",
-        "Феррари",
-        "Ламборгини",
-        "Бентли",
-        "Ягуар",
-        "Ленд Ровер"
+        "BMW",
+        "Mercedes-Benz",
+        "Audi",
+        "Volkswagen",
+        "Porsche",
+        "Opel",
+        "Škoda",
+        "Renault",
+        "Peugeot",
+        "Citroën",
+        "Volvo",
+        "Ferrari",
+        "Lamborghini",
+        "Bentley",
+        "Jaguar",
+        "Land Rover"
       ]
     },
     {
       "id": "japan",
       "name": "Япония",
       "brands": [
-        "Тойота",
-        "Ниссан",
-        "Мицубиси",
-        "Хонда",
-        "Мазда",
-        "Субару",
-        "Сузуки",
-        "Лексус",
-        "Инфинити",
-        "Акура"
+        "Toyota",
+        "Nissan",
+        "Mitsubishi",
+        "Honda",
+        "Mazda",
+        "Subaru",
+        "Suzuki",
+        "Lexus",
+        "Infiniti",
+        "Acura"
       ]
     },
     {
       "id": "korea",
       "name": "Южная Корея",
       "brands": [
-        "Хёндэ",
-        "Киа",
-        "Дженезис",
-        "СсангЙонг"
+        "Hyundai",
+        "Kia",
+        "Genesis",
+        "SsangYong"
       ]
     },
     {
       "id": "china",
       "name": "Китай",
       "brands": [
-        "Хавал",
-        "Джили",
-        "Чери",
-        "Эксид",
-        "Зикр",
-        "Лисян",
-        "БИД",
-        "Дунфэн",
-        "Чанган",
-        "ГАК",
-        "Грейт Волл",
-        "Омода",
-        "Джейку",
-        "Аватр",
-        "Айто"
+        "Haval",
+        "Geely",
+        "Chery",
+        "Exeed",
+        "Zeekr",
+        "Li Auto",
+        "BYD",
+        "Dongfeng",
+        "Changan",
+        "GAC",
+        "Great Wall",
+        "Omoda",
+        "Jaecoo",
+        "Avatr",
+        "Aito"
       ]
     },
     {
       "id": "usa",
       "name": "США",
       "brands": [
-        "Форд",
-        "Шевроле",
-        "Додж",
-        "Кадиллак",
-        "Джип",
-        "Тесла",
-        "Линкольн",
-        "Крайслер"
+        "Ford",
+        "Chevrolet",
+        "Dodge",
+        "Cadillac",
+        "Jeep",
+        "Tesla",
+        "Lincoln",
+        "Chrysler"
       ]
     },
     {
       "id": "other",
       "name": "Другие страны",
       "brands": [
-        "Тата",
-        "Махиндра",
-        "Протон",
-        "Дэу"
+        "Tata",
+        "Mahindra",
+        "Proton",
+        "Daewoo"
       ]
     }
   ],
@@ -176,7 +176,7 @@
     },
     {
       "id": "moskvich-412",
-      "brand": "Москвич",
+      "brand": "MOSKVICH",
       "model": "Москвич-412",
       "year_from": 1967,
       "year_to": 2001,
@@ -206,7 +206,7 @@
     },
     {
       "id": "moskvich-2141",
-      "brand": "Москвич",
+      "brand": "MOSKVICH",
       "model": "Москвич-2141",
       "year_from": 1986,
       "year_to": 2001,
@@ -236,7 +236,7 @@
     },
     {
       "id": "vaz-priora",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Приора",
       "year_from": 2007,
       "year_to": 2018,
@@ -246,7 +246,7 @@
     },
     {
       "id": "lada-kalina",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Калина",
       "year_from": 2004,
       "year_to": 2018,
@@ -256,7 +256,7 @@
     },
     {
       "id": "lada-granta",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Гранта",
       "year_from": 2011,
       "year_to": 2027,
@@ -266,7 +266,7 @@
     },
     {
       "id": "lada-vesta",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Веста",
       "year_from": 2015,
       "year_to": 2027,
@@ -276,7 +276,7 @@
     },
     {
       "id": "lada-niva",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Нива Легенд",
       "year_from": 1977,
       "year_to": 2027,
@@ -286,7 +286,7 @@
     },
     {
       "id": "lada-niva-travel",
-      "brand": "Лада",
+      "brand": "LADA",
       "model": "Нива Тревел",
       "year_from": 2021,
       "year_to": 2027,
@@ -296,7 +296,7 @@
     },
     {
       "id": "moskvich-3",
-      "brand": "Москвич",
+      "brand": "MOSKVICH",
       "model": "Москвич 3",
       "year_from": 2022,
       "year_to": 2027,
@@ -316,7 +316,7 @@
     },
     {
       "id": "bmw-e39",
-      "brand": "БМВ",
+      "brand": "BMW",
       "model": "5 серия E39",
       "year_from": 1995,
       "year_to": 2003,
@@ -326,7 +326,7 @@
     },
     {
       "id": "mb-w210",
-      "brand": "Мерседес-Бенц",
+      "brand": "Mercedes-Benz",
       "model": "Е-класс W210",
       "year_from": 1995,
       "year_to": 2002,
@@ -336,7 +336,7 @@
     },
     {
       "id": "audi-a6-c5",
-      "brand": "Ауди",
+      "brand": "Audi",
       "model": "А6 C5",
       "year_from": 1997,
       "year_to": 2004,
@@ -346,7 +346,7 @@
     },
     {
       "id": "vw-passat-b5",
-      "brand": "Фольксваген",
+      "brand": "Volkswagen",
       "model": "Пассат B5",
       "year_from": 1996,
       "year_to": 2005,
@@ -356,7 +356,7 @@
     },
     {
       "id": "toyota-camry-xv40",
-      "brand": "Тойота",
+      "brand": "Toyota",
       "model": "Камри XV40",
       "year_from": 2006,
       "year_to": 2011,
@@ -366,7 +366,7 @@
     },
     {
       "id": "nissan-teana-j32",
-      "brand": "Ниссан",
+      "brand": "Nissan",
       "model": "Теана J32",
       "year_from": 2008,
       "year_to": 2014,
@@ -376,7 +376,7 @@
     },
     {
       "id": "mitsubishi-outlander-xl",
-      "brand": "Мицубиси",
+      "brand": "Mitsubishi",
       "model": "Аутлендер XL",
       "year_from": 2006,
       "year_to": 2012,
@@ -386,7 +386,7 @@
     },
     {
       "id": "hyundai-solaris",
-      "brand": "Хёндэ",
+      "brand": "Hyundai",
       "model": "Солярис",
       "year_from": 2010,
       "year_to": 2027,
@@ -396,7 +396,7 @@
     },
     {
       "id": "kia-rio",
-      "brand": "Киа",
+      "brand": "Kia",
       "model": "Рио",
       "year_from": 2000,
       "year_to": 2023,
@@ -406,7 +406,7 @@
     },
     {
       "id": "haval-jolion",
-      "brand": "Хавал",
+      "brand": "Haval",
       "model": "Джолион",
       "year_from": 2021,
       "year_to": 2027,
@@ -416,7 +416,7 @@
     },
     {
       "id": "geely-coolray",
-      "brand": "Джили",
+      "brand": "Geely",
       "model": "Кулрей",
       "year_from": 2018,
       "year_to": 2027,
@@ -426,7 +426,7 @@
     },
     {
       "id": "chery-tiggo-7-pro",
-      "brand": "Чери",
+      "brand": "Chery",
       "model": "Тигго 7 Про",
       "year_from": 2020,
       "year_to": 2027,
@@ -436,7 +436,7 @@
     },
     {
       "id": "exeed-txl",
-      "brand": "Эксид",
+      "brand": "Exeed",
       "model": "ТХЛ",
       "year_from": 2019,
       "year_to": 2027,
@@ -446,7 +446,7 @@
     },
     {
       "id": "zeekr-001",
-      "brand": "Зикр",
+      "brand": "Zeekr",
       "model": "001",
       "year_from": 2021,
       "year_to": 2027,
@@ -456,7 +456,7 @@
     },
     {
       "id": "li-l7",
-      "brand": "Лисян",
+      "brand": "Li Auto",
       "model": "Л7",
       "year_from": 2023,
       "year_to": 2027,
@@ -466,7 +466,7 @@
     },
     {
       "id": "ford-focus-2",
-      "brand": "Форд",
+      "brand": "Ford",
       "model": "Фокус второго поколения",
       "year_from": 2004,
       "year_to": 2011,
@@ -476,7 +476,7 @@
     },
     {
       "id": "chevrolet-cruze",
-      "brand": "Шевроле",
+      "brand": "Chevrolet",
       "model": "Круз",
       "year_from": 2008,
       "year_to": 2016,
@@ -488,9 +488,11 @@
   "rules": {
     "display_language": "ru-RU",
     "ui_must_be_russian": true,
-    "brand_names": "Использовать кириллическое написание названий марок в интерфейсе; оригинальное написание хранить только как необязательные внутренние метаданные.",
+    "brand_names": "Сохранять заводское написание марок и моделей в оригинальной латинице или официальном заводском написании. Не транслитерировать названия автомобилей. Вся окружающая информация и интерфейс остаются на русском.",
     "no_english_ui": true,
     "no_unverified_future_models": true,
-    "prices": "Не зашивать текущие рыночные цены навсегда; игровые цены генерировать по году, поколению, пробегу, состоянию, региону и спросу."
+    "prices": "Не зашивать текущие рыночные цены навсегда; игровые цены генерировать по году, поколению, пробегу, состоянию, региону и спросу.",
+    "no_english_brand_translation": true,
+    "example": "Марка и модель: Mercedes-Benz E-Class W210. Все подписи: Год выпуска, Пробег, Состояние, Документы, Цена, Купить — на русском."
   }
 }
