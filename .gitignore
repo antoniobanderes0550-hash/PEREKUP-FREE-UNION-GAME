@@ -2,3 +2,9 @@
 build/
 *.apk
 *.aab
+
+# Godot extracts GLB embedded textures during import.
+assets/cars/bmw_m5_f90_*.jpg
+assets/cars/bmw_m5_f90_*.png
+assets/cars/bmw_m5_f90_*.jpg.import
+assets/cars/bmw_m5_f90_*.png.import
