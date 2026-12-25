@@ -335,6 +335,10 @@ func _build_interface() -> void:
 	inspect.text = "ОТКРЫТЬ КАРТОЧКУ И ДОКУМЕНТЫ"
 	inspect.pressed.connect(_inspect_documents)
 	right_col.add_child(inspect)
+	var upgrade := Button.new()
+	upgrade.text = "УЛУЧШИТЬ СОБСТВЕННЫЙ ГАРАЖ"
+	upgrade.pressed.connect(_upgrade_garage)
+	right_col.add_child(upgrade)
 	action_panel = right_col
 
 	var bottom := PanelContainer.new()
@@ -445,6 +449,24 @@ func _sell_car() -> void:
 		owned_car = -1
 		car_bought = false
 	_save_game()
+	_refresh()
+
+func _upgrade_garage() -> void:
+	if current_location != 0:
+		status_label.text = "Улучшать гараж можно только на собственной базе."
+		return
+	if garage_level >= 5:
+		status_label.text = "Гараж уже достиг максимального, пятого уровня."
+		return
+	var upgrade_cost: int = garage_level * 150000
+	if money < upgrade_cost:
+		status_label.text = "Для улучшения гаража нужно %s ₽. Сейчас доступно %s ₽." % [_format_number(upgrade_cost), _format_number(money)]
+		return
+	money -= upgrade_cost
+	garage_level += 1
+	status_label.text = "ГАРАЖ УЛУЧШЕН ДО %d УРОВНЯ. Вместимость и престиж базы увеличены. Потрачено %s ₽." % [garage_level, _format_number(upgrade_cost)]
+	_save_game()
+	_show_car()
 	_refresh()
 
 func _call_taxi() -> void:
