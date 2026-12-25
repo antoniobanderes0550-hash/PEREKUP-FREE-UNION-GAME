@@ -340,6 +340,14 @@ func _build_interface() -> void:
 	upgrade.text = "УЛУЧШИТЬ СОБСТВЕННЫЙ ГАРАЖ"
 	upgrade.pressed.connect(_upgrade_garage)
 	right_col.add_child(upgrade)
+	var diagnose := Button.new()
+	diagnose.text = "ДИАГНОСТИКА"
+	diagnose.pressed.connect(_diagnose_car)
+	right_col.add_child(diagnose)
+	var repair := Button.new()
+	repair.text = "РЕМОНТ"
+	repair.pressed.connect(_repair_car)
+	right_col.add_child(repair)
 	action_panel = right_col
 
 	var bottom := PanelContainer.new()
@@ -457,6 +465,31 @@ func _sell_car() -> void:
 		car_bought = false
 		owned_delivered = false
 		day += 1
+	_save_game()
+	_refresh()
+
+func _diagnose_car() -> void:
+	if current_location != 4 or owned_car < 0 or not owned_delivered:
+		status_label.text = "Для диагностики доставь купленную машину и открой сервис."
+		return
+	var cost: int = (100 - owned_condition) * 1200
+	status_label.text = "Состояние: %d%%. Полный ремонт: %s ₽." % [owned_condition, _format_number(cost)]
+
+func _repair_car() -> void:
+	if current_location != 4 or owned_car < 0 or not owned_delivered:
+		status_label.text = "Ремонт доступен в сервисе после доставки машины."
+		return
+	if owned_condition >= 100:
+		status_label.text = "Машина уже полностью исправна."
+		return
+	var cost: int = (100 - owned_condition) * 1200
+	if money < cost:
+		status_label.text = "Не хватает денег на ремонт: %s ₽." % _format_number(cost)
+		return
+	money -= cost
+	owned_condition = 100
+	day += 1
+	status_label.text = "Ремонт завершён. Потрачено %s ₽." % _format_number(cost)
 	_save_game()
 	_refresh()
 
