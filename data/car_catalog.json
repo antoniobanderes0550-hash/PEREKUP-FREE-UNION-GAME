@@ -317,7 +317,7 @@
     {
       "id": "bmw-e39",
       "brand": "BMW",
-      "model": "5 серия E39",
+      "model": "5 Series E39",
       "year_from": 1995,
       "year_to": 2003,
       "class": "Седан",
@@ -327,7 +327,7 @@
     {
       "id": "mb-w210",
       "brand": "Mercedes-Benz",
-      "model": "Е-класс W210",
+      "model": "E-Class W210",
       "year_from": 1995,
       "year_to": 2002,
       "class": "Седан",
@@ -337,7 +337,7 @@
     {
       "id": "audi-a6-c5",
       "brand": "Audi",
-      "model": "А6 C5",
+      "model": "A6 C5",
       "year_from": 1997,
       "year_to": 2004,
       "class": "Седан",
@@ -347,7 +347,7 @@
     {
       "id": "vw-passat-b5",
       "brand": "Volkswagen",
-      "model": "Пассат B5",
+      "model": "Passat B5",
       "year_from": 1996,
       "year_to": 2005,
       "class": "Седан",
@@ -357,7 +357,7 @@
     {
       "id": "toyota-camry-xv40",
       "brand": "Toyota",
-      "model": "Камри XV40",
+      "model": "Camry XV40",
       "year_from": 2006,
       "year_to": 2011,
       "class": "Седан",
@@ -367,7 +367,7 @@
     {
       "id": "nissan-teana-j32",
       "brand": "Nissan",
-      "model": "Теана J32",
+      "model": "Teana J32",
       "year_from": 2008,
       "year_to": 2014,
       "class": "Седан",
@@ -377,7 +377,7 @@
     {
       "id": "mitsubishi-outlander-xl",
       "brand": "Mitsubishi",
-      "model": "Аутлендер XL",
+      "model": "Outlander XL",
       "year_from": 2006,
       "year_to": 2012,
       "class": "Кроссовер",
@@ -387,7 +387,7 @@
     {
       "id": "hyundai-solaris",
       "brand": "Hyundai",
-      "model": "Солярис",
+      "model": "Solaris",
       "year_from": 2010,
       "year_to": 2027,
       "class": "Седан",
@@ -397,7 +397,7 @@
     {
       "id": "kia-rio",
       "brand": "Kia",
-      "model": "Рио",
+      "model": "Rio",
       "year_from": 2000,
       "year_to": 2023,
       "class": "Седан",
@@ -407,7 +407,7 @@
     {
       "id": "haval-jolion",
       "brand": "Haval",
-      "model": "Джолион",
+      "model": "Jolion",
       "year_from": 2021,
       "year_to": 2027,
       "class": "Кроссовер",
@@ -417,7 +417,7 @@
     {
       "id": "geely-coolray",
       "brand": "Geely",
-      "model": "Кулрей",
+      "model": "Coolray",
       "year_from": 2018,
       "year_to": 2027,
       "class": "Кроссовер",
@@ -427,7 +427,7 @@
     {
       "id": "chery-tiggo-7-pro",
       "brand": "Chery",
-      "model": "Тигго 7 Про",
+      "model": "Tiggo 7 Pro",
       "year_from": 2020,
       "year_to": 2027,
       "class": "Кроссовер",
@@ -437,7 +437,7 @@
     {
       "id": "exeed-txl",
       "brand": "Exeed",
-      "model": "ТХЛ",
+      "model": "TXL",
       "year_from": 2019,
       "year_to": 2027,
       "class": "Кроссовер",
@@ -457,7 +457,7 @@
     {
       "id": "li-l7",
       "brand": "Li Auto",
-      "model": "Л7",
+      "model": "L7",
       "year_from": 2023,
       "year_to": 2027,
       "class": "Кроссовер",
@@ -467,7 +467,7 @@
     {
       "id": "ford-focus-2",
       "brand": "Ford",
-      "model": "Фокус второго поколения",
+      "model": "Focus II",
       "year_from": 2004,
       "year_to": 2011,
       "class": "Хэтчбек",
@@ -477,7 +477,7 @@
     {
       "id": "chevrolet-cruze",
       "brand": "Chevrolet",
-      "model": "Круз",
+      "model": "Cruze",
       "year_from": 2008,
       "year_to": 2016,
       "class": "Седан",
@@ -488,7 +488,7 @@
   "rules": {
     "display_language": "ru-RU",
     "ui_must_be_russian": true,
-    "brand_names": "Сохранять заводское написание марок и моделей в оригинальной латинице или официальном заводском написании. Не транслитерировать названия автомобилей. Вся окружающая информация и интерфейс остаются на русском.",
+    "brand_names": "Original factory brand names and model names remain in the manufacturer's original spelling. Russian classic model names retain their established Cyrillic factory names. Never transliterate foreign model names.",
     "no_english_ui": true,
     "no_unverified_future_models": true,
     "prices": "Не зашивать текущие рыночные цены навсегда; игровые цены генерировать по году, поколению, пробегу, состоянию, региону и спросу.",
