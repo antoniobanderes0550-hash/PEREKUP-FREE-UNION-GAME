@@ -10,6 +10,7 @@ on:
       - '**.tres'
       - 'project.godot'
       - 'export_presets.cfg'
+      - 'assets/**'
       - 'data/**'
       - 'docs/**'
       - '.github/workflows/android.yml'
