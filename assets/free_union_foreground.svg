@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+<g transform="translate(-17.28 -17.28) scale(1.08)">
 <path d="M44 252 L72 203 Q82 188 103 184 L139 129 Q149 114 169 114 H263 Q284 114 297 132 L337 190 Q355 197 362 217 L373 252 V274 H339 Q331 302 302 302 Q273 302 265 274 H164 Q156 302 127 302 Q98 302 90 274 H44Z" fill="#f1f3f6" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
 <path d="M151 137 H258 Q272 137 282 152 L306 184 H127 L148 148 Q150 142 151 137Z" fill="#172331" stroke="#d8e0e8" stroke-width="4"/>
 <path d="M45 245 H373" stroke="#e22d42" stroke-width="10"/>
 <circle cx="127" cy="269" r="27" fill="#080b10" stroke="#e9edf2" stroke-width="7"/><circle cx="302" cy="269" r="27" fill="#080b10" stroke="#e9edf2" stroke-width="7"/>
 <path d="M43 220 H76 L68 240 H43Z M342 220 H373 L370 240 H350Z" fill="#ff4d58"/>
+</g>
 </svg>
