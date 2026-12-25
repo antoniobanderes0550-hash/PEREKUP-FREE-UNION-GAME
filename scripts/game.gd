@@ -17,10 +17,14 @@ var touch_move := Vector2.ZERO
 var money_label: Label
 var info_label: Label
 var garage_level := 1
+var sold_cars: Array[int] = []
 
 func _ready() -> void:
 	_load_game()
 	_build_world()
+	for sold_index in sold_cars:
+		if sold_index >= 0 and sold_index < cars.size():
+			cars[sold_index].visible = false
 	_build_player()
 	_build_ui()
 	_refresh_ui()
@@ -221,7 +225,7 @@ func _build_ui() -> void:
 	_add_action_button(actions, "ОСМОТР", _inspect)
 	_add_action_button(actions, "КУПИТЬ", _buy)
 	_add_action_button(actions, "ПРОДАТЬ", _sell)
-	_add_action_button(actions, "СОХРАНИТЬ", _save_game)
+	_add_action_button(actions, "СОХРАНИТЬ", _save_with_notice)
 
 func _add_hold_button(parent: Control, caption: String, direction: String) -> void:
 	var button := Button.new()
@@ -316,6 +320,8 @@ func _sell() -> void:
 		money += MARKET[owned]
 		status = "Автомобиль продан за %s ₽. Валовая разница: %s ₽." % [_fmt(MARKET[owned]), _fmt(profit)]
 		cars[owned].visible = false
+		if not sold_cars.has(owned):
+			sold_cars.append(owned)
 		owned = -1
 	_save_game()
 	_refresh_ui()
@@ -327,17 +333,19 @@ func _refresh_ui() -> void:
 	money_label.text = "КАПИТАЛ: %s ₽   •   ДЕНЬ %d" % [_fmt(money), day]
 	info_label.text = status
 
+func _save_with_notice() -> void:
+	_save_game()
+	status = "Прогресс сохранён на устройстве."
+	_refresh_ui()
+
 func _save_game() -> void:
 	var config := ConfigFile.new()
 	config.set_value("career", "money", money)
 	config.set_value("career", "day", day)
 	config.set_value("career", "owned", owned)
 	config.set_value("career", "garage_level", garage_level)
-	var error := config.save(SAVE_PATH)
-	if error == OK:
-		status = "Прогресс сохранён на устройстве."
-	else:
-		status = "Не удалось сохранить прогресс. Код ошибки: %s" % error
+	config.set_value("career", "sold_cars", sold_cars)
+	config.save(SAVE_PATH)
 
 func _load_game() -> void:
 	var config := ConfigFile.new()
@@ -346,3 +354,4 @@ func _load_game() -> void:
 		day = int(config.get_value("career", "day", 1))
 		owned = int(config.get_value("career", "owned", -1))
 		garage_level = int(config.get_value("career", "garage_level", 1))
+		sold_cars.assign(config.get_value("career", "sold_cars", []))
