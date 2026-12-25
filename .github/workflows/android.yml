@@ -10,6 +10,8 @@ on:
       - '**.tres'
       - 'project.godot'
       - 'export_presets.cfg'
+      - 'data/**'
+      - 'docs/**'
       - '.github/workflows/android.yml'
 
 jobs:
