@@ -1,5 +1,9 @@
 name: Build Android APK
 
+concurrency:
+  group: free-union-android-build
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
